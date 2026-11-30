@@ -1,0 +1,40 @@
+
+[1m== local: ext4 -> ext4[0m
+fixture: 20000 small files, 512 MiB single file
+copy+paste  small cb-rs      6632 ms   min   5718   recorded, 20000 files
+copy+paste  small cb         1627 ms   min   1617   20000 files
+copy+paste  big cb-rs        1280 ms   min   1266   recorded, 1 files
+copy+paste  big cb            344 ms   min    340   1 files
+--- cut+paste small -> /home/runner/bench/cut_r
+cut+paste   small cb-rs         8 ms   min      5   20000 files
+cut+paste   small cb         2224 ms   min   2194   20000 files
+--- cut+paste big -> /home/runner/bench/cut_r
+cut+paste   big cb-rs           3 ms   min      3   1 files
+cut+paste   big cb            442 ms   min    438   1 files
+
+[1m== cross-fs: ext4 -> xfs[0m
+copy+paste  512M cb-rs       1447 ms   min   1340   1 files
+copy+paste  512M cb           281 ms   min    270   1 files
+copy+paste  4k x4000 cb-rs    1958 ms   min   1454   4000 files
+copy+paste  4k x4000 cb       379 ms   min    378   4000 files
+
+[1m== cross-fs cut+paste: ext4 -> xfs[0m
+--- cut+paste x -> /home/runner/work/cb-rs/cb-rs/mount-xfs/bench/d_r
+cut+paste   x cb-rs          1465 ms   min   1406   1 files
+cut+paste   x cb              352 ms   min    350   1 files
+--- cut+paste y -> /home/runner/work/cb-rs/cb-rs/mount-xfs/bench/d_r
+cut+paste   y cb-rs          1944 ms   min    762   4000 files
+cut+paste   y cb              516 ms   min    506   4000 files
+
+[1m== reflink: xfs -> xfs[0m
+copy+paste  512M cb-rs          4 ms   min      3   1 files
+copy+paste  512M cb           189 ms   min    187   1 files
+
+[1m== retention: 5 copy+paste round trips, nothing emptied in between[0m
+copy+paste x5 cb-rs  6844 ms   min 6844 ms   clipboard now holds cb-rs 16K    cb 32K   
+copy+paste x5 cb     9577 ms   min 9577 ms   clipboard now holds cb-rs 4.0K   cb 2.6G  
+
+[1m== space[0m
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   62G   83G  43% /
+/dev/loop0       10G  1.3G  8.8G  13% /home/runner/work/cb-rs/cb-rs/mount-xfs
