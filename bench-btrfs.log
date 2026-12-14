@@ -1,0 +1,40 @@
+
+[1m== local: ext4 -> ext4[0m
+fixture: 20000 small files, 512 MiB single file
+copy+paste  small cb-rs      8521 ms   min   6883   recorded, 20000 files
+copy+paste  small cb         1292 ms   min   1261   20000 files
+copy+paste  big cb-rs        2645 ms   min   2517   recorded, 1 files
+copy+paste  big cb            262 ms   min    262   1 files
+--- cut+paste small -> /home/runner/bench/cut_r
+cut+paste   small cb-rs        21 ms   min     21   20000 files
+cut+paste   small cb         1807 ms   min   1783   20000 files
+--- cut+paste big -> /home/runner/bench/cut_r
+cut+paste   big cb-rs           2 ms   min      2   1 files
+cut+paste   big cb            329 ms   min    326   1 files
+
+[1m== cross-fs: ext4 -> btrfs[0m
+copy+paste  512M cb-rs       3210 ms   min   2548   1 files
+copy+paste  512M cb           964 ms   min    545   1 files
+copy+paste  4k x4000 cb-rs    2065 ms   min   1374   4000 files
+copy+paste  4k x4000 cb       316 ms   min    313   4000 files
+
+[1m== cross-fs cut+paste: ext4 -> btrfs[0m
+--- cut+paste x -> /home/runner/work/cb-rs/cb-rs/mount-btrfs/bench/d_r
+cut+paste   x cb-rs          2838 ms   min   2592   1 files
+cut+paste   x cb              644 ms   min    637   1 files
+--- cut+paste y -> /home/runner/work/cb-rs/cb-rs/mount-btrfs/bench/d_r
+cut+paste   y cb-rs          1390 ms   min   1373   4000 files
+cut+paste   y cb              434 ms   min    429   4000 files
+
+[1m== reflink: btrfs -> btrfs[0m
+copy+paste  512M cb-rs         40 ms   min      5   1 files
+copy+paste  512M cb          1027 ms   min    918   1 files
+
+[1m== retention: 5 copy+paste round trips, nothing emptied in between[0m
+copy+paste x5 cb-rs  13586 ms   min 13586 ms   clipboard now holds cb-rs 16K    cb 32K   
+copy+paste x5 cb     15201 ms   min 15201 ms   clipboard now holds cb-rs 4.0K   cb 2.6G  
+
+[1m== space[0m
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   62G   83G  43% /
+/dev/loop0       10G  648M  8.9G   7% /home/runner/work/cb-rs/cb-rs/mount-btrfs
